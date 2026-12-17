@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Source assets (processed copies live in public/)
+aku.mp4
+aku 1.mp4
+logo.png
+server.log
+
+# Playwright QA (browsers, caches, artifacts)
+.pw-browsers/
+.npm-cache/
+.tmp-qa/
+artifacts/
+test-results/
+playwright-report/
+aku2.mp4

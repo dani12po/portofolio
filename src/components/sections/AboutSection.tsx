@@ -1,6 +1,8 @@
 import { Compass, Cpu, Globe2, Hammer } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
+import SocialIcon from "@/components/ui/SocialIcon";
+import { socialProfiles } from "@/data/site";
 
 const interests = [
   {
@@ -60,6 +62,28 @@ export default function AboutSection() {
               growing record of that practice — real projects, real repositories, no inflated
               claims.
             </p>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <ul
+              aria-label="Social profiles"
+              className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6 text-sm font-semibold"
+            >
+              {socialProfiles.map((profile) => (
+                <li key={profile.key}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit Imam Qolandani on ${profile.label}`}
+                    className="inline-flex items-center gap-2 py-1 text-muted transition-colors hover:text-ink active:opacity-60"
+                  >
+                    <SocialIcon name={profile.key} className="h-4 w-4" />
+                    {profile.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <div className="mt-12 divide-y divide-line border-y border-line">

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp, Github, Twitter } from "lucide-react";
-import { site } from "@/data/site";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import SocialIcon from "@/components/ui/SocialIcon";
+import { site, socialProfiles } from "@/data/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -22,26 +23,32 @@ export default function Footer() {
               <p className="font-display text-2xl tracking-[0.08em] uppercase">{site.name}</p>
             </div>
             <p className="mt-2 text-sm text-paper/50">{site.role}</p>
-            <div className="mt-5 flex gap-3">
-              <a
-                href={site.socials.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub — dani12po"
-                className="grid h-10 w-10 place-items-center rounded-full border border-paper/25 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
-              >
-                <Github className="h-4.5 w-4.5" />
-              </a>
-              <a
-                href={site.socials.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X — @Iq_dani26"
-                className="grid h-10 w-10 place-items-center rounded-full border border-paper/25 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
-              >
-                <Twitter className="h-4.5 w-4.5" />
-              </a>
-            </div>
+            <ul className="mt-6 flex flex-wrap gap-3" aria-label="Social profiles">
+              {socialProfiles.map((profile) => (
+                <li key={profile.key}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit Imam Qolandani on ${profile.label}`}
+                    title={`${profile.label} — ${profile.handle}`}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-paper/25 transition-all duration-300 hover:border-paper hover:bg-paper hover:text-ink active:scale-95"
+                  >
+                    <SocialIcon name={profile.key} className="h-4.5 w-4.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={site.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Imam Qolandani's personal website (opens in a new tab)"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm text-paper/50 transition-colors hover:text-paper"
+            >
+              Personal website
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
           <nav aria-label="Footer" className="flex flex-col gap-3 text-sm md:items-end">
@@ -65,7 +72,7 @@ export default function Footer() {
             href="#top"
             className="inline-flex items-center gap-1.5 font-semibold text-paper/60 transition-colors hover:text-paper"
           >
-            Back to top <ArrowUp className="h-3.5 w-3.5" />
+            Back to top <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>

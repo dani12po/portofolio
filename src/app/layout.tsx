@@ -78,8 +78,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Verified facts only: name, role, production URL, and the public GitHub/X
-// profiles already linked across the site. No employer, location, or metrics.
+// Verified facts only: name, role, production URL, and the public social
+// profiles linked from the owner's GitHub — no employer, location, or metrics.
 const personId = `${site.url}/#person`;
 const structuredData = {
   "@context": "https://schema.org",
@@ -91,7 +91,7 @@ const structuredData = {
       alternateName: "IQ",
       jobTitle: "Software Developer",
       url: site.url,
-      sameAs: [site.socials.github, site.socials.x],
+      sameAs: Object.values(site.socials),
     },
     {
       "@type": "WebSite",

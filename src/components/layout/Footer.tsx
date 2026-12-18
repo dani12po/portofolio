@@ -57,7 +57,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 pt-6 text-xs tracking-wide text-paper/40">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 pt-6 text-xs tracking-wide text-paper/70">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>

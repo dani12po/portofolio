@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://imamqolandani.vercel.app"),
+  metadataBase: new URL(site.url),
   title: {
     default: "IMAM QOLANDANI — Developer / Builder",
     template: "%s · IMAM QOLANDANI",
@@ -55,14 +55,14 @@ export const metadata: Metadata = {
     title: "IMAM QOLANDANI — Building Digital Experiences Through Code",
     description:
       "Personal portfolio of a developer building language tooling, Web3 products, and developer tools.",
-    images: [{ url: "/images/og.svg", width: 1200, height: 630, alt: "IMAM QOLANDANI — portfolio" }],
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: "IMAM QOLANDANI — portfolio", type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "IMAM QOLANDANI — Building Digital Experiences Through Code",
     description:
       "Personal portfolio of a developer building language tooling, Web3 products, and developer tools.",
-    images: ["/images/og.svg"],
+    images: ["/images/og.png"],
   },
   robots: {
     index: true,
@@ -76,7 +76,7 @@ const personSchema = {
   name: "IMAM QOLANDANI",
   alternateName: "IQ",
   jobTitle: "Developer / Builder / Technology Enthusiast",
-  url: "https://imamqolandani.vercel.app",
+  url: site.url,
   sameAs: [site.socials.github, site.socials.x],
 };
 

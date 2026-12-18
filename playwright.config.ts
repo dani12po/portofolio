@@ -9,8 +9,9 @@ const projectTmp = path.join(__dirname, ".tmp-qa");
 fs.mkdirSync(projectTmp, { recursive: true });
 process.env.TEMP = process.env.TEMP && process.env.TEMP.startsWith(__dirname) ? process.env.TEMP : projectTmp;
 process.env.TMP = process.env.TMP && process.env.TMP.startsWith(__dirname) ? process.env.TMP : projectTmp;
-process.env.PLAYWRIGHT_BROWSERS_PATH =
-  process.env.PLAYWRIGHT_BROWSERS_PATH ?? path.join(__dirname, ".pw-browsers");
+// Always project-local: a machine-level PLAYWRIGHT_BROWSERS_PATH pointing at a
+// stale install (different browser build) must not break this suite.
+process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(__dirname, ".pw-browsers");
 
 export default defineConfig({
   testDir: "./tests",

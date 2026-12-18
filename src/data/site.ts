@@ -3,6 +3,8 @@
  * Only verified links belong here. Add an email once it is confirmed public.
  */
 export const site = {
+  // TODO: replace with the production domain when attached (used by metadata, sitemap, robots).
+  url: "https://imamqolandani.vercel.app",
   name: "IMAM QOLANDANI",
   initials: "IQ",
   role: "Developer / Builder / Technology Enthusiast",

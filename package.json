@@ -2,6 +2,9 @@
   "name": "imam-qolandan-portfolio",
   "version": "1.0.0",
   "private": true,
+  "overrides": {
+    "postcss": "^8.5.35"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -26,7 +29,7 @@
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.29.0",
     "eslint-config-next": "^15.3.4",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3"
   }

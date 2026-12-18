@@ -51,7 +51,11 @@ export default function ContactSection() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div
+          className={`mt-14 grid gap-5 ${
+            channels.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+          }`}
+        >
           {channels.map((channel, i) => (
             <Reveal key={channel.label} delay={i * 0.08} className="h-full">
               <a

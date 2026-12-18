@@ -22,6 +22,26 @@ test("no legacy XNK business branding anywhere in rendered pages", async ({ page
   }
 });
 
+test("project detail pages render with heading and architecture", async ({ page }) => {
+  const slugs = [
+    "quand-script",
+    "zevora",
+    "koramp",
+    "gemhunter",
+    "singkt",
+    "shelby-drop",
+    "nexlink",
+    "giwa-bridge",
+  ];
+  for (const slug of slugs) {
+    const response = await page.goto(`/projects/${slug}`, { waitUntil: "domcontentloaded" });
+    expect(response?.status(), `${slug} status`).toBe(200);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /built/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /actually works/i })).toBeVisible();
+  }
+});
+
 test("project external links point at verified repositories", async ({ page }) => {
   await page.goto("/projects");
   const hrefs = await page

@@ -1,10 +1,31 @@
 import type { Metadata } from "next";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 
+const description =
+  "Projects by IMAM QOLANDANI — a Rust language toolchain, self-hosted AI workspace, Web3 products, and developer tools, featured and experimental.";
+
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Selected projects by IMAM QOLANDANI — Quand Script language toolchain, ZEVORA self-hosted AI workspace, Koramp crypto on/off-ramp, GemHunter Solana platform, Singkt publishing toolkit, Shelby Drop explorer, NexLink stablecoin DApp, and smaller experiments.",
+  description,
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    type: "website",
+    url: "/projects",
+    siteName: "IMAM QOLANDANI",
+    title: "Projects · IMAM QOLANDANI",
+    description,
+    images: [{ url: "/images/og.png", width: 1200, height: 630, alt: "IMAM QOLANDANI — portfolio", type: "image/png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@Iq_dani26",
+    site: "@Iq_dani26",
+    title: "Projects · IMAM QOLANDANI",
+    description,
+    images: ["/images/og.png"],
+  },
 };
 
 export default function ProjectsPage() {

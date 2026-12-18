@@ -16,6 +16,11 @@ interface RevealProps {
 export default function Reveal({ children, delay = 0, y = 28, className, once = true }: RevealProps) {
   const reduce = useReducedMotion();
 
+  // Reduced motion: render statically — no JS-driven fade/rise at all.
+  if (reduce) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}

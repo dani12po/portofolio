@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -21,6 +22,18 @@ export default function HeroSection() {
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
+  // Mobile + Save-Data + reduced-motion visitors get the static poster only:
+  // no video download at all. Desktop gets the (compressed) looping clip.
+  const [videoEnabled, setVideoEnabled] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const update = () => setVideoEnabled(mq.matches && !conn?.saveData && !reduce);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [reduce]);
 
   return (
     <section id="top" className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink text-paper">
@@ -31,24 +44,40 @@ export default function HeroSection() {
         </span>
       </div>
 
-      {/* Hero video — drop Man_looking_at_laptop_screen clip at public/videos/hero.mp4 */}
-      <video
-        ref={videoRef}
-        style={{ objectPosition: "42% 50%" }}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-          videoReady ? "opacity-70" : "opacity-0"
-        }`}
-        src={site.heroVideo}
-        poster={site.heroPoster}
-        autoPlay={!reduce}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        tabIndex={-1}
-        onCanPlay={() => setVideoReady(true)}
-      />
+      {/* Hero media: looping clip on larger screens, static poster on
+          mobile / Save-Data / reduced-motion (no video bytes downloaded). */}
+      {videoEnabled ? (
+        <video
+          ref={videoRef}
+          style={{ objectPosition: "42% 50%" }}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            videoReady ? "opacity-70" : "opacity-0"
+          }`}
+          poster={site.heroPoster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          onCanPlay={() => setVideoReady(true)}
+        >
+          <source src={site.heroVideoWebm} type="video/webm" />
+          <source src={site.heroVideo} type="video/mp4" />
+        </video>
+      ) : (
+        <Image
+          src={site.heroPoster}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          priority
+          style={{ objectPosition: "42% 50%" }}
+          className="object-cover opacity-70"
+        />
+      )}
 
       {/* Readability overlays */}
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/30" />

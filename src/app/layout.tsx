@@ -12,9 +12,10 @@ const anton = Anton({
   display: "swap",
 });
 
+// Variable font (single file, full weight axis) instead of five static
+// cuts — Inter is loaded via next/font with font-display: swap.
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s · IMAM QOLANDANI",
   },
   description:
-    "Personal portfolio of IMAM QOLANDANI — developer and technology enthusiast building digital experiences through code: language tooling, Web3 products, and developer tools.",
+    "Portfolio of IMAM QOLANDANI, software developer building language tools, Web3 products, and developer tools — Quand Script, ZEVORA, KORAMP, and more.",
   keywords: [
     "IMAM QOLANDANI",
     "Imam Qolandani",
@@ -47,6 +48,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "IMAM QOLANDANI", url: site.socials.github }],
   creator: "IMAM QOLANDANI",
+  publisher: "IMAM QOLANDANI",
+  alternates: {
+    // Absolute with trailing slash — matches the sitemap root URL exactly.
+    canonical: `${site.url}/`,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -59,6 +65,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@Iq_dani26",
+    site: "@Iq_dani26",
     title: "IMAM QOLANDANI — Building Digital Experiences Through Code",
     description:
       "Personal portfolio of a developer building language tooling, Web3 products, and developer tools.",
@@ -70,15 +78,35 @@ export const metadata: Metadata = {
   },
 };
 
-const personSchema = {
+// Verified facts only: name, role, production URL, and the public GitHub/X
+// profiles already linked across the site. No employer, location, or metrics.
+const personId = `${site.url}/#person`;
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "IMAM QOLANDANI",
-  alternateName: "IQ",
-  jobTitle: "Developer / Builder / Technology Enthusiast",
-  url: site.url,
-  sameAs: [site.socials.github, site.socials.x],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "IMAM QOLANDANI",
+      alternateName: "IQ",
+      jobTitle: "Software Developer",
+      url: site.url,
+      sameAs: [site.socials.github, site.socials.x],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: "IMAM QOLANDANI — Portfolio",
+      url: site.url,
+      inLanguage: "en",
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+    },
+  ],
 };
+
+// Escape "<" so embedded JSON can never break out of the script element.
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -86,7 +114,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
         />
         <a
           href="#main"

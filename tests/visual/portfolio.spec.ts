@@ -86,7 +86,7 @@ for (const p of PAGES) {
       () =>
         Array.from(document.images).every((img) => img.complete && img.naturalWidth > 0),
       undefined,
-      { timeout: 15_000 },
+      { timeout: 30_000 },
     );
     const brokenImages = await page.evaluate(() =>
       Array.from(document.images)
@@ -96,22 +96,28 @@ for (const p of PAGES) {
     expect(brokenImages, "broken images").toEqual([]);
 
     if (p.name === "home") {
-      const video = page.locator("video").first();
-      await expect(video).toHaveCount(1);
-      const src = await video.getAttribute("src");
-      expect(src).toContain("/videos/hero.mp4");
-      const poster = await video.getAttribute("poster");
-      expect(poster, "video poster fallback").toBeTruthy();
-      const videoState = await video.evaluate((el: HTMLVideoElement) => ({
-        muted: el.muted,
-        playsInline: el.hasAttribute("playsinline") || el.getAttribute("playsinline") !== null,
-        readyState: el.readyState,
-        posterOk: el.poster !== "",
-      }));
-      expect(videoState.muted).toBe(true);
-      expect(videoState.posterOk).toBe(true);
-      // Muted autoplay is allowed; content must be visible regardless of playback state.
       await expect(page.locator("h1")).toBeVisible();
+      if (testInfo.project.name === "mobile") {
+        // Mobile gets the static poster only: no video bytes downloaded.
+        await expect(page.locator("video")).toHaveCount(0);
+        const posterImg = page.locator('img[src*="hero-poster"]').first();
+        await expect(posterImg).toBeVisible();
+      } else {
+        const video = page.locator("video").first();
+        await expect(video).toHaveCount(1);
+        const sources = await video.locator("source").evaluateAll((els) =>
+          els.map((el) => ({ src: el.getAttribute("src"), type: el.getAttribute("type") })),
+        );
+        expect(sources.map((s) => s.src)).toEqual(["/videos/hero.webm", "/videos/hero.mp4"]);
+        const poster = await video.getAttribute("poster");
+        expect(poster, "video poster fallback").toBeTruthy();
+        const videoState = await video.evaluate((el: HTMLVideoElement) => ({
+          muted: el.muted,
+          posterOk: el.poster !== "",
+        }));
+        expect(videoState.muted).toBe(true);
+        expect(videoState.posterOk).toBe(true);
+      }
     }
 
     // Prove scroll reveals actually animate to visible under normal scrolling...

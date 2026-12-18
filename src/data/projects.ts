@@ -41,6 +41,10 @@ export interface Project {
   screenshot?: string;
   /** Optional honest note about demo availability/status. */
   liveNote?: string;
+  /** Concise (~140–160 chars) search/social description. Falls back to tagline. */
+  seoDescription?: string;
+  /** Schema.org type used for this project's JSON-LD on its detail page. */
+  schemaType: "SoftwareApplication" | "SoftwareSourceCode";
   role: string;
 }
 
@@ -54,6 +58,9 @@ export const projects: Project[] = [
     slug: "quand-script",
     name: "Quand Script",
     tagline: "A statically typed language with a Rust-powered toolchain",
+    seoDescription:
+      "Quand Script is a statically typed programming language with a Rust toolchain: compiler, interpreter, formatter, build system and SDK manager.",
+    schemaType: "SoftwareSourceCode",
     description:
       "Quand is a statically typed programming language with Python-inspired syntax and a Rust-powered toolchain — compiler, interpreter, formatter, build system, SDK manager, and a transactional installer with signed release-metadata verification, in one developer-focused package. The project documents capability status honestly wherever it matters.",
     category: "Language Tooling",
@@ -91,6 +98,9 @@ export const projects: Project[] = [
     slug: "zevora",
     name: "ZEVORA",
     tagline: "Self-hosted AI coding workspace with local-first inference",
+    seoDescription:
+      "ZEVORA is a self-hosted AI coding workspace: local Llama 3 inference, cloud providers, hybrid routing, project context and approval-gated MCP tools.",
+    schemaType: "SoftwareApplication",
     description:
       "A self-hosted AI coding workspace that runs on your own machine: bundled local Llama 3 8B via llama.cpp for fully offline work, cloud providers (DeepSeek, OpenAI, Anthropic, Gemini, xAI, NVIDIA NIM) when wanted, an adaptive hybrid router, project-context indexing, and approval-gated MCP tools — packaged with Docker so code and data stay local.",
     category: "AI Developer Tool",
@@ -127,6 +137,9 @@ export const projects: Project[] = [
     slug: "koramp",
     name: "Koramp",
     tagline: "Crypto on/off-ramp for the Indonesian market (beta)",
+    seoDescription:
+      "KORAMP is a beta crypto on/off-ramp for Indonesia: buy SOL, ETH or BNB with QRIS, or sell to IDR by bank or e-wallet — wallet-first, no signup.",
+    schemaType: "SoftwareApplication",
     description:
       "A beta crypto on/off-ramp platform for Indonesia: buy SOL, ETH, or BNB with Rupiah via QRIS, or sell crypto to IDR through bank payout and e-wallet top-ups. Wallet-first with no account signup, built on Next.js, Prisma, and PostgreSQL (Neon), with EVM and Solana wallet support.",
     category: "Web3 Product",
@@ -161,6 +174,9 @@ export const projects: Project[] = [
     slug: "gemhunter",
     name: "GemHunter",
     tagline: "All-in-one Solana token trading platform",
+    seoDescription:
+      "GemHunter is an all-in-one Solana trading app: real-time token scanner with scoring, Jupiter swaps, Raydium liquidity pools and SPL token creation.",
+    schemaType: "SoftwareApplication",
     description:
       "Solana Gem Hunter combines a real-time token scanner with automatic scoring, in-browser swaps via the Jupiter Aggregator, liquidity pool management through Raydium CPMM, and SPL token creation with metadata — all in one Next.js web app connected to Phantom and Solflare wallets.",
     category: "Web3 Product",
@@ -194,6 +210,9 @@ export const projects: Project[] = [
     slug: "singkt",
     name: "Singkt",
     tagline: "Short links, downloader & publishing toolkit",
+    seoDescription:
+      "Singkt is a Next.js toolkit for short links, yt-dlp media downloading and bilingual publishing — Prisma/SQLite, security guards, VPS/Docker deploy.",
+    schemaType: "SoftwareApplication",
     description:
       "Singkt (Singkat) is a multi-tool publishing service built on Next.js and Prisma: URL shortening with custom shortcodes, a media downloader pipeline (yt-dlp extraction, ffmpeg muxing), and a bilingual blog — wrapped in security guards, rate limiting, and SEO infrastructure across 14 locales. It is designed to run on a VPS via Docker, not on serverless platforms.",
     category: "Web Application",
@@ -229,6 +248,9 @@ export const projects: Project[] = [
     slug: "shelby-drop",
     name: "Shelby Drop",
     tagline: "Explorer for Shelby Network files",
+    seoDescription:
+      "Shelby Drop explores public Shelby Network files in the browser: Aptos wallet browsing, blob decoding, JSON/Markdown/media preview and sharing.",
+    schemaType: "SoftwareApplication",
     description:
       "Shelby Drop is a Next.js web app for browsing, previewing, and downloading public files stored on the Shelby Network (Aptos): wallet-based access, blob decoding and in-browser preview (JSON, Markdown, media), folder path resolution, and shareable download links.",
     category: "Web3 Product",
@@ -264,6 +286,9 @@ export const projects: Project[] = [
     slug: "nexlink",
     name: "NexLink",
     tagline: "Stablecoin bridge & nanopayments on Arc",
+    seoDescription:
+      "NexLink is an Arc Testnet DApp for Circle USDC: CCTP v2 bridging with manual attestation, StableFX swaps, x402 nanopayments, faucet and history.",
+    schemaType: "SoftwareApplication",
     description:
       "NexLink is a testnet DApp on the Arc Network integrating Circle USDC end-to-end: CCTP v2 bridging (Sepolia ↔ Arc) with manual attestation routing, USDC↔EURC swaps via StableFX, x402 micropayments, faucet claims, real-time balances, and ArcScan transaction history.",
     category: "Blockchain Infrastructure",
@@ -298,6 +323,9 @@ export const projects: Project[] = [
     slug: "giwa-bridge",
     name: "GIWA Bridge",
     tagline: "Sepolia ↔ GIWA ETH bridge automation",
+    seoDescription:
+      "GIWA Bridge is a Python testnet toolkit for bridging ETH between Sepolia and the GIWA L2: deposits, withdrawals, live status tracking and explorers.",
+    schemaType: "SoftwareSourceCode",
     description:
       "A Python toolkit for bridging ETH between Sepolia Testnet (L1) and the GIWA Network (L2): deposits, withdrawals, automatic raw-transaction storage, real-time L2→L1 withdrawal status monitoring, dual-network balance display, and direct explorer links for every transaction.",
     category: "Web3 Tooling",
@@ -331,6 +359,7 @@ export const projects: Project[] = [
     slug: "webtonative",
     name: "WebToNative",
     tagline: "CLI: Google Apps Script web apps → Next.js & Android",
+    schemaType: "SoftwareSourceCode",
     description:
       "Node.js CLI generator that scaffolds modular Google Apps Script web apps (Sheets-backed), migrates them to Next.js, and builds native Android APKs — with an end-to-end-encrypted device-vault dashboard. Thorough Indonesian documentation; monolithic entrypoint.",
     category: "Developer Tool",
@@ -365,6 +394,7 @@ export const projects: Project[] = [
     slug: "canton-validator-setup",
     name: "Canton Validator Setup",
     tagline: "Guided scripts for a Canton validator node",
+    schemaType: "SoftwareSourceCode",
     description:
       "Ordered shell scripts for standing up a Canton validator on a Linux server (including Amazon Linux 2023): Docker node install, public nginx proxy by domain, Keycloak OIDC authentication, and optional PQS — a queryable PostgreSQL view of ledger contracts.",
     category: "Infrastructure",

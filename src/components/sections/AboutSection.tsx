@@ -32,7 +32,7 @@ export default function AboutSection() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow="About Me" title={"Code,\nCuriosity &\nCraft"} />
           <Reveal delay={0.15}>
-            <p className="font-display mt-8 text-[clamp(4rem,10vw,7rem)] leading-none text-ink/10 select-none" aria-hidden="true">
+            <p className="font-display mt-8 text-[clamp(4rem,10vw,7rem)] leading-none text-ink/45 select-none" aria-hidden="true">
               IQ
             </p>
           </Reveal>

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Github } from "lucide-re
 import Reveal from "@/components/ui/Reveal";
 import ArchitectureFlow from "@/components/sections/ArchitectureFlow";
 import { getProject, detailProjects, type CapabilityStatus } from "@/data/projects";
+import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
@@ -24,18 +25,35 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project not found" };
+  const description = project.seoDescription ?? project.tagline;
+  const socialTitle = `${project.name} — IMAM QOLANDANI`;
   return {
     title: project.name,
-    description: project.description,
+    description,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
-      title: `${project.name} — IMAM QOLANDANI`,
-      description: project.tagline,
+      type: "website",
+      title: socialTitle,
+      description,
       url: `/projects/${project.slug}`,
-      images: [
-        project.screenshot
-          ? { url: project.screenshot, width: 1440, height: 900, alt: `${project.name} — screenshot` }
-          : { url: "/images/og.png", width: 1200, height: 630, alt: `${project.name} — IMAM QOLANDANI` },
-      ],
+      // Authentic screenshot when one exists; otherwise the segment's
+      // opengraph-image.tsx convention generates a per-project 1200×630 card.
+      ...(project.screenshot
+        ? {
+            images: [
+              { url: project.screenshot, width: 1440, height: 900, alt: `${project.name} — screenshot` },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      creator: "@Iq_dani26",
+      site: "@Iq_dani26",
+      title: socialTitle,
+      description,
     },
   };
 }
@@ -55,8 +73,37 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const index = detailProjects.findIndex((p) => p.slug === slug);
   const next = detailProjects[(index + 1) % detailProjects.length];
 
+  const canonical = `${site.url}/projects/${project.slug}`;
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/projects` },
+      { "@type": "ListItem", position: 3, name: project.name, item: canonical },
+    ],
+  };
+  const projectSchema = {
+    "@context": "https://schema.org",
+    "@type": project.schemaType,
+    name: project.name,
+    description: project.seoDescription ?? project.description,
+    url: canonical,
+    applicationCategory: project.category,
+    ...(project.github ? { codeRepository: project.github } : {}),
+    ...(project.schemaType === "SoftwareSourceCode"
+      ? { programmingLanguage: project.stack.join(", ") }
+      : {}),
+    author: { "@id": `${site.url}/#person` },
+  };
+  const structuredDataJson = JSON.stringify([breadcrumbSchema, projectSchema]).replace(/</g, "\\u003c");
+
   return (
     <div className="pt-[72px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+      />
       {/* Header */}
       <section className="bg-ink text-paper">
         <div className="wrap py-16 md:py-24">

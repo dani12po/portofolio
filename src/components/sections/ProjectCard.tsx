@@ -26,7 +26,7 @@ export default function ProjectCard({ project, index, className }: ProjectCardPr
         {project.category}
       </span>
       <span className="font-display absolute right-5 top-4 text-lg text-paper/70">
-        0{index + 1}
+        {String(index + 1).padStart(2, "0")}
       </span>
     </>
   );

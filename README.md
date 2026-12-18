@@ -9,11 +9,13 @@ application. All legacy XNK business content has been removed.
 
 ## Hero video
 
-The hero clip (`aku2.mp4` — man looking at laptop screen, 1280×720) is copied to
-`public/videos/hero.mp4`, with a frame extracted as the poster
-(`public/images/hero-poster.jpg`). The hero uses HTML5 video with
-`autoplay muted loop playsInline`, `object-fit: cover`, and a poster/fallback treatment,
-and respects `prefers-reduced-motion`.
+The hero clip (`aku2.mp4` — man looking at laptop screen, 1280×720) is compressed to
+`public/videos/hero.mp4` (H.264, CRF 30, ~312 KB, audio dropped — it is a muted
+decorative loop) with a WebM twin at `public/videos/hero.webm`, and a frame extracted
+as the poster (`public/images/hero-poster.jpg`). `HeroSection` serves the video only on
+≥768px screens without Save-Data and without reduced-motion preference; everyone else
+gets the static poster — no video bytes are downloaded on mobile. Re-encode with:
+`ffmpeg -i hero.mp4 -an -c:v libx264 -crf 30 -preset slow -pix_fmt yuv420p -movflags +faststart hero.mp4`.
 
 The personal logo (`logo.png`, IQ monogram) is processed to
 `public/images/logo-mark.jpg` (header/footer) and `src/app/apple-icon.png`.
@@ -99,10 +101,28 @@ Install browsers once with `npx playwright install chromium`.
 
 ## Deploy (Vercel)
 
-Import the repository in Vercel — no custom configuration required.
+Production: **https://imamqolandani.vercel.app** — import the repository in Vercel,
+no custom configuration required.
 
-> **TODO before public launch:** `site.url` in `src/data/site.ts` currently holds
-> a placeholder (`https://imamqolandani.vercel.app`, verified 404 on 2026-12-18).
-> Set it to the real production domain — it feeds `metadataBase` (layout),
-> sitemap, and robots. Also set `site.email` in the same file once a public
-> address is confirmed; the contact section renders it automatically.
+## SEO metadata architecture
+
+- **Single domain source:** `site.url` in `src/data/site.ts`
+  (`https://imamqolandani.vercel.app`) feeds `metadataBase`, every canonical,
+  sitemap, robots, and JSON-LD `@id`s. Change the domain there only.
+- **Global metadata** (`src/app/layout.tsx`): title template, default description,
+  Open Graph/Twitter cards against `/images/og.png`, robots index/follow, and a
+  JSON-LD `@graph` with `Person` + `WebSite` (verified data only).
+- **Per-page metadata** lives in each route's `metadata` export (About, Contact,
+  Projects) with its own canonical + social fields.
+- **Per-project SEO** lives on each entry in `src/data/projects.ts`: set
+  `seoDescription` (~140–160 chars, falls back to `tagline`) and `schemaType`
+  (`SoftwareApplication` | `SoftwareSourceCode`); the detail route derives title,
+  description, canonical, Open Graph, Twitter card, `BreadcrumbList` JSON-LD, and
+  project JSON-LD from it. Add `screenshot` only for a genuine capture of a live UI.
+- **Social images:** projects with an authentic screenshot use it; all other detail
+  pages get a generated 1200×630 card from
+  `src/app/projects/[slug]/opengraph-image.tsx` (`next/og`, build-time SSG — no
+  runtime fetching). Home/About/Projects/Contact share `/images/og.png`.
+- **Sitemap** (`src/app/sitemap.ts`) lists only real routes (home, about, projects,
+  contact, and case-study pages) and deliberately omits `lastModified` — this site
+  has no per-page change tracking, so a per-build timestamp would be inaccurate.
